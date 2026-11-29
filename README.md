@@ -1,37 +1,62 @@
-# ValiGest · Controle de validade e estoque
-## Demonstração no GitHub Pages
-A versão em `docs/` está pronta para publicação. Os dados de exemplo usam datas relativas ao primeiro acesso. Cada navegador mantém seu estoque no armazenamento local; limpar os dados do site remove os lançamentos da demonstração. O banco SQLite pertence à versão com servidor, e os estoques das duas versões são independentes.
+# ValiGest
 
-1. Envie o conteúdo desta pasta para a raiz de um repositório público. A pasta docs deve estar ao lado de frontend e backend.
-2. Em Settings → Pages → Build and deployment, escolha Deploy from a branch, main e /docs. Clique em Save.
-3. Aguarde a publicação e abra Visit site. Use esse endereço como link da aplicação.
+Sistema acadêmico de controle de estoque por lote. A equipe pode registrar entradas, saídas e descartes, consultar saldos e identificar lotes próximos do vencimento. O painel sugere um desconto conforme a validade.
 
-Para atualizar a demonstração depois de editar o código, execute no diretório frontend: `npm ci` e `npx vite build --mode pages --base ./ --outDir ../docs --emptyOutDir`. Envie a pasta docs atualizada para o GitHub.
+## Acesso e documentação
 
-## Versão com servidor e SQLite
+**[Abrir o ValiGest](https://guilherme-rr.github.io/ValiGest/)**
 
-Controle de estoque físico por lote, com validade, alertas e sugestões de promoção.
+No primeiro acesso, a demonstração cria quatro lotes com datas relativas ao dia da visita.
 
-## Executar no computador
-Instale Node.js 22 ou 24 com npm. Extraia o ZIP e abra a pasta do projeto no VS Code. Abra dois terminais nessa pasta.
+- [Manual do Usuário (PDF)](./Manual_ValiGest.pdf) — primeiro acesso, cadastro, movimentações, alertas e dúvidas frequentes.
+- [Manual do Sistema (PDF)](./Manual_do_Sistema_ValiGest.pdf) — arquitetura, publicação, instalação local, API, perfis e recuperação do banco.
 
-**Terminal 1 — backend**
-```sh
-cd backend
-npm ci
-npm run dev
-```
+| Ambiente | Como executa | Onde ficam os dados |
+| --- | --- | --- |
+| Demonstração no GitHub Pages | O navegador carrega a interface compilada em `docs/` e executa as regras de estoque. | Armazenamento local de cada navegador. Limpar os dados do site remove os lançamentos da demonstração. |
+| Versão local com SQLite | A interface React envia operações à API Express no Node.js. | Arquivo SQLite do backend. O caminho padrão é `backend/valigest.db` quando a API é iniciada dentro de `backend/`. |
 
-**Terminal 2 — frontend**
-```sh
+Os estoques dos dois ambientes são independentes. Os perfis **OPERADOR**, **GERENTE** e **ADMIN** são simulados. Gerente e administrador têm as mesmas permissões, incluindo o ajuste das faixas de validade por produto.
+
+## Manter a publicação no GitHub Pages
+
+A origem da publicação é a pasta **/docs** da branch **main**. Para atualizar apenas o README ou os manuais, envie os arquivos da raiz ao repositório. Para publicar mudanças nas telas ou nas regras compartilhadas, execute estes comandos a partir da raiz, no PowerShell:
+
+```powershell
 cd frontend
-npm ci
-npm run dev
+npm.cmd ci
+npx.cmd vite build --mode pages --base ./ --outDir ../docs --emptyOutDir
 ```
 
-Abra o endereço Local indicado pelo Vite (normalmente http://localhost:5173). Mantenha os dois terminais abertos. A API usa a porta 3333. A instalação inicial das dependências requer internet.
+O comando recria o conteúdo de `docs/`. Mantenha os PDFs na raiz. Envie o código alterado e a pasta compilada no mesmo commit. Depois da publicação, abra o site e teste uma movimentação.
 
-## Uso
-O banco SQLite fornecido contém os registros do projeto. As datas e os saldos determinam o que aparece no painel. O seletor de perfil é uma simulação para a atividade. A API registra os avisos de e-mail no terminal. As sugestões de promoção servem de referência para a equipe.
+## Executar a versão com SQLite no Windows
 
-Leia o Manual_ValiGest.pdf que acompanha o projeto para conhecer as três telas.
+Use Node.js 22 ou 24 com npm. Abra dois terminais na pasta do projeto. Recomendamos usar o Visual Studio Code.
+
+**Terminal do backend**
+
+```powershell
+cd backend
+npm.cmd ci
+npm.cmd run dev
+```
+
+**Terminal do frontend**
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Abra o endereço Local indicado pelo Vite, normalmente `http://localhost:5173`. A API usa a porta 3333. A primeira instalação requer internet. Nos próximos usos, execute apenas `npm.cmd run dev` em cada pasta. Para encerrar, pressione Ctrl+C nos dois terminais. Em outros shells com npm disponível, use `npm` e `npx` sem o sufixo `.cmd`.
+
+Se a instalação do backend no Windows tentar compilar `better-sqlite3` e falhar, confirme a versão e a arquitetura do Node. Na configuração Windows x64 usada neste projeto, é possível testar o binário pré-compilado em um terminal dentro de `backend/`:
+
+```powershell
+npm.cmd ci --include=dev --ignore-scripts
+node -e "const db = require('better-sqlite3')(':memory:'); console.log(db.prepare('SELECT 1 AS ok').get())"
+```
+
+Se aparecer `{ ok: 1 }`, inicie a API com `npm.cmd run dev`.

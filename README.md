@@ -2,6 +2,12 @@
 
 Sistema acadêmico de controle de estoque por lote. A equipe pode registrar entradas, saídas e descartes, consultar saldos e identificar lotes próximos do vencimento. O painel sugere um desconto conforme a validade.
 
+## Integrantes do Projeto:
+
+- Guilherme Rafael Rosa
+- Miguel Pira Córdoba
+- Vinícius Augusto Boti Pereira
+
 ## Acesso e documentação
 
 **[Abrir o ValiGest](https://guilherme-rr.github.io/ValiGest/)**

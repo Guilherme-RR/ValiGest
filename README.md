@@ -8,7 +8,7 @@ Sistema acadêmico de controle de estoque por lote. A equipe pode registrar entr
 
 No primeiro acesso, a demonstração cria quatro lotes com datas relativas ao dia da visita.
 
-- [Manual do Usuário (PDF)](./Manual_ValiGest.pdf) — primeiro acesso, cadastro, movimentações, alertas e dúvidas frequentes.
+- [Manual do Usuário (PDF)](./Manual_Usuario_ValiGest.pdf) — primeiro acesso, cadastro, movimentações, alertas e dúvidas frequentes.
 - [Manual do Sistema (PDF)](./Manual_do_Sistema_ValiGest.pdf) — arquitetura, publicação, instalação local, API, perfis e recuperação do banco.
 
 | Ambiente | Como executa | Onde ficam os dados |
